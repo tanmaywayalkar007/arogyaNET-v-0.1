@@ -1,0 +1,782 @@
+# AarogyNet — Living Health Atlas
+## Master frontend redesign and scroll-driven 3D implementation prompt
+
+### 1. ROLE AND PROJECT CONTEXT
+
+Act as a senior product designer, creative frontend developer, React architect, interaction designer and accessibility specialist.
+
+Redesign my EXISTING AarogyNet project inside Google AI Studio. Do not create a new application or replace the existing architecture.
+
+AarogyNet is an India-focused public-health intelligence and decision-support platform. It is not a hospital website, patient booking platform, generic analytics dashboard or commercial healthcare marketplace.
+
+The platform connects public-health datasets, geographic exploration, evidence-based recommendations, public-health storytelling and statistical signal monitoring.
+
+Preserve the three existing flagship innovations:
+
+1. India Public Health Digital Atlas — existing /map and /atlas experiences.
+2. Evidence-Based Solution Engine — existing evidence and decision-support workflows.
+3. Public Health Story Engine — existing public-health storytelling and publication workflows.
+
+Also preserve the existing Early Signal Observatory and its monitoring functionality.
+
+The project includes historical public-health data, including weeks 9, 10, 11, 12 and 13 of 2026. Preserve every existing record, reporting period, source, calculation and data relationship.
+
+The design identity is:
+
+**A Living Health Atlas — Swiss Editorial Web Design + Soft Neo-Brutalist UI + Modern Minimalist Typography + Scientific Paper-Cut 3D Art + Scroll-Driven Spatial Motion.**
+
+The website should feel like an interactive national public-health publication brought to life.
+
+### 2. NON-NEGOTIABLE: DESIGN ONLY
+
+This is a visual and interaction-presentation redesign, not a product rebuild.
+
+You may change:
+
+- Layout, spacing, typography and visual hierarchy.
+- Colours, borders, surfaces, radii and shadows.
+- Decorative artwork, CSS perspective and SVG presentation.
+- Scroll-triggered animation and hover feedback.
+- Responsive layout and accessible presentation.
+- Component wrappers and shared styling primitives.
+
+You must not change:
+
+- Existing data, datasets, reporting weeks or source files.
+- Calculations, statistical methods or baseline logic.
+- API calls, endpoints, parameters or processing.
+- Routes, URLs, navigation targets or query parameters.
+- Features, filters, chart interactions or map functionality.
+- State management, business logic or data bindings.
+- Existing user-facing text content.
+- Existing geographic boundary data or map classifications.
+- Authentication, permissions or backend behaviour, if present.
+
+Do not delete any existing files, components, sections, dependencies, assets or data.
+
+If something appears unused, report it and leave it intact.
+
+Preserve component props, event handlers, accessibility semantics and data bindings when wrapping or restyling components.
+
+Never replace a functional map, chart, table, search or filter with a decorative illustration or static mockup.
+
+If a proposed design requires new functionality, new data, new copy or a new dependency, list it separately and request approval before implementation.
+
+Never invent public-health statistics, reporting dates, sources, recommendations or signals.
+
+Never present a statistical signal as a confirmed outbreak.
+
+### 3. STEP 0 — INSPECT BEFORE CHANGING ANYTHING
+
+Start by inspecting the actual codebase. Do not make code changes yet.
+
+Identify:
+
+- Framework, build system and folder structure.
+- All routes and page components.
+- Shared components and layouts.
+- Navigation and existing utilities.
+- All datasets and their reporting periods.
+- Weeks 9–13 of 2026 and their actual integration status.
+- APIs, data-processing modules and calculations.
+- Map libraries, geographic boundaries and layer definitions.
+- Charts, legends, filters and tables.
+- Existing Atlas, Evidence, Stories and Signals features.
+- Existing loading, error and empty states.
+- Existing assets and uploaded illustrations.
+- Styling system, fonts and dependencies.
+- Existing responsive and accessibility behaviour.
+
+Do not assume that a route, feature or dataset exists just because this prompt mentions it. Verify it in the codebase.
+
+Produce an inventory table with:
+
+| Existing file/component | Route or feature | Current behaviour | Proposed visual treatment | Risk |
+|---|---|---|---|---|
+
+Provide a separate dataset inventory with the actual source files, reporting periods and consumers.
+
+Identify which of the five intended illustrations are available and their exact paths.
+
+Provide a phased implementation plan, proposed file changes, test strategy and any missing requirements.
+
+Recommend saving a project copy or making a Git commit before Phase 1.
+
+STOP after the audit and plan. Wait for my approval. Do not implement Phase 1 automatically.
+
+### 4. VISUAL DESIGN SYSTEM
+
+Use the following exact colour palette throughout the application.
+
+| Token | Colour | Purpose |
+|---|---|---|
+| Ivory | #F7F6F2 | Main canvas, approximately 70% |
+| Civic blue | #1E4D6B | Navigation, actions, evidence, approximately 20% |
+| Health teal | #247C73 | Atlas, stories, selected states, approximately 8% |
+| Signal amber | #E6A23C | Statistical signals and focal accents, approximately 2% |
+| Ink | #14283A | Dark text, outlines and shadows |
+| White | #FFFFFF | Card surfaces |
+
+The four brand colours are mandatory. Ink and white are neutral supporting colours, not additional accent colours.
+
+Use lighter tints of the brand colours for chart fills, map classes, illustration layers and selected backgrounds.
+
+Do not introduce unrelated colours, neon, purple gradients, rainbow charts or generic blue-purple SaaS styling.
+
+Use amber sparingly, especially for statistical signals. Never use amber text on a light background where contrast is insufficient.
+
+Preserve semantic distinctions in maps and charts. If existing categories cannot remain distinguishable using the palette alone, propose accessible patterns, line styles, labels or additional tints without changing their meaning.
+
+Never rely on colour alone to communicate status.
+
+#### Typography
+
+Use:
+
+- Space Grotesk for headings.
+- Source Sans 3 for body text and interface content.
+- IBM Plex Mono for numerical values, dates, reporting weeks and technical metadata.
+
+Use sentence case for headings and labels.
+
+Typography scale:
+
+- Hero: clamp(40px, 6vw, 76px).
+- Page title: 40–56px.
+- Section heading: 28–36px.
+- Card title: 20–24px.
+- Body: 17px.
+- Labels: 13px, with sufficient contrast.
+- Data values: responsive, prominent, tabular numerals.
+
+Use generous line height, deliberate line breaks and strong editorial hierarchy.
+
+Do not rewrite existing content to fit the layout. Adapt the layout to the content.
+
+#### Grid and spacing
+
+- Maximum content width: 1200px.
+- Desktop: 12-column grid.
+- Spacing scale: 4, 8, 12, 16, 24, 32, 48, 64px.
+- Homepage section separation: up to 96px.
+- Card radius: 16px.
+- Button radius: 12px.
+- Borders: 1px ink at approximately 15% opacity.
+- Generous whitespace, consistent alignment and clear grouping.
+
+Use an asymmetric editorial grid where it improves hierarchy. Avoid making every section a repetitive three-column card grid.
+
+### 5. ORIGINAL ILLUSTRATION SYSTEM
+
+Use my uploaded illustrations as the primary visual assets. Do not substitute stock photography, external brand assets or generic hospital imagery.
+
+The intended asset roles are:
+
+#### A. Hero illustration
+
+Use the uploaded wide paper-cut terrain illustration.
+
+- Warm ivory background.
+- Layered civic-blue and teal terrain.
+- Fine topographic contours.
+- Connected data nodes.
+- One amber focal marker.
+- Clear space for the real interactive map overlay.
+- Left 45% calm and available for live HTML content.
+
+This is the visual foundation of the homepage hero.
+
+#### B. Atlas illustration
+
+Use the exploded four-layer map illustration:
+
+1. Topographic contour layer.
+2. Coordinate grid layer.
+3. Abstract region layer.
+4. Connected data-node layer.
+
+Use it for the Atlas flagship card and Atlas introduction.
+
+The abstract region shapes are decorative only. They must never be treated as geographic data or as a substitute for verified India boundaries.
+
+#### C. Evidence illustration
+
+Use the layered research sheets, abstract chart fragments, magnifying lens and connected evidence nodes.
+
+Civic blue leads, teal supports, with one amber highlight.
+
+Use it in Evidence Engine feature cards and introductory areas.
+
+#### D. Stories illustration
+
+Use the uploaded editorial collage with overlapping publication layouts, cropped abstract charts, a large half circle and rounded rectangles.
+
+Teal leads, civic blue supports, one amber shape, ivory background.
+
+Use it for Story Engine feature cards and appropriate publication introductions.
+
+#### E. Signals illustration
+
+Use the uploaded signal artwork if available. If missing, report it and use a plain palette-based placeholder.
+
+Do not invent or generate a replacement asset without asking.
+
+#### Asset treatment
+
+Maintain a consistent scientific editorial paper-cut style:
+
+- Matte flat colours.
+- Fine navy outlines.
+- Subtle paper grain.
+- Soft short shadows.
+- Layered paper geometry.
+- Friendly 2.5D depth.
+- Clean, generous negative space.
+
+No glossy 3D, glassmorphism, neon, glow, gradients, photorealism, people, doctors, stethoscopes, pills, viruses, flags, logos, watermarks or embedded text in decorative artwork.
+
+Do not generate or hand-draw an outline of India. Use only the project's verified geographic boundary data for real maps.
+
+Keep all original images. Where appropriate, create optimized WebP or AVIF derivatives without overwriting originals.
+
+Use responsive image sizing, meaningful alt text for informative images and empty alt text for purely decorative images.
+
+Load the hero efficiently. Lazy-load below-the-fold illustrations. Reserve image dimensions to prevent layout shift.
+
+If an illustration is missing, use a plain colour placeholder and report the exact missing asset.
+
+### 6. SCROLL-DRIVEN 3D EXPERIENCE
+
+This is the signature interaction of AarogyNet.
+
+As the user scrolls, the website should feel like a layered atlas and editorial publication unfolding in space.
+
+Motion must be smooth, subtle, purposeful and tied to scroll position. It must never interfere with reading, navigation or data interaction.
+
+Do not use scroll hijacking, forced scroll snapping, autoplay, looping decorative animations or endless scrolling.
+
+Use native browser scrolling.
+
+#### 6.1 Motion architecture
+
+Create a reusable motion system using existing project capabilities and lightweight CSS/JavaScript.
+
+Prefer:
+
+- CSS transforms.
+- CSS perspective.
+- translate3d.
+- rotateX and rotateY.
+- Opacity.
+- IntersectionObserver for visibility.
+- requestAnimationFrame for scroll-linked progress where necessary.
+- Passive scroll listeners where applicable.
+- CSS custom properties for shared motion values.
+
+Use native scroll-driven CSS animations where supported, with a progressive fallback.
+
+Do not add Three.js, WebGL, GSAP, Framer Motion or another dependency without my approval.
+
+Centralize motion settings:
+
+- Perspective: 1200px.
+- Maximum pointer tilt: 4 degrees on each axis.
+- Decorative layer movement: approximately 8–32px.
+- Section entrance: 16px vertical translation and opacity transition.
+- Entrance duration: 250ms.
+- Tabs and filter transitions: 200ms.
+- Button press: 150ms.
+- Easing: cubic-bezier(0.2, 0.8, 0.2, 1).
+
+Use scroll progress for continuous movement, not fixed timers that run independently of the user's scroll.
+
+#### 6.2 Hero scroll sequence
+
+Create a three-layer composition on the right side of the hero.
+
+Layer 1: Background artwork and terrain.
+
+Layer 2: Verified India map or existing Atlas preview, only if a compatible existing component can be reused without changing its behaviour.
+
+Layer 3: Existing data chips and real metric labels, rendered as live HTML.
+
+The background artwork must remain decorative. Do not bake data labels into the image.
+
+Suggested desktop motion progression:
+
+- At initial view: terrain rests in a clean, layered composition.
+- As scrolling begins: background contours move slightly slower than foreground content.
+- During the hero's visible scroll range: decorative layers separate subtly in depth.
+- As the hero exits: layers settle into a restrained, coherent composition.
+
+Use normalized scroll progress relative to the hero's position in the viewport. Clamp all transforms to safe limits.
+
+If the real map is interactive, keep its controls, labels and pointer interaction flat and fully functional. Apply decorative depth to its surrounding frame instead of distorting the map.
+
+The left-side headline and buttons must remain stable and readable.
+
+Pointer tilt is optional on desktop only, maximum 4 degrees. Reset smoothly when the pointer leaves.
+
+Do not move clickable controls away from the user's pointer or keyboard focus.
+
+#### 6.3 Atlas feature animation
+
+As the Atlas flagship section enters the viewport, reveal the exploded map artwork in a controlled sequence.
+
+- Bottom data-node layer appears first.
+- Abstract region layer rises slightly.
+- Coordinate grid separates above it.
+- Contour layer settles into its final position.
+
+If the artwork is a single flattened image, animate the image as one object. Do not pretend individual layers are independently editable.
+
+For genuinely separate layer motion, use existing separate assets or propose creating decorative SVG layers for approval.
+
+Keep the real Atlas map accurate, flat and interactive. Decorative map illustrations must never replace actual geographic data.
+
+#### 6.4 Evidence feature animation
+
+Use the research-sheet illustration.
+
+On entry, the artwork may gently rise and settle. If separate decorative layers exist, let the sheets fan apart by a few pixels and the lens move slightly toward the amber highlight.
+
+On hover, use a subtle paper lift.
+
+Do not animate or obscure actual evidence text, citations or recommendations.
+
+#### 6.5 Stories feature animation
+
+Use the editorial collage artwork.
+
+On scroll, introduce a subtle staggered reveal of publication cards. On hover, lift the cover and slightly offset its decorative background.
+
+Use existing story images, titles and navigation targets. Do not invent stories or replace their content.
+
+#### 6.6 Signals feature animation
+
+Use restrained motion for existing signal summaries.
+
+A signal card may reveal its chart frame and then its existing chart content, provided the chart library supports this without changing the data or interpretation.
+
+Use amber for a selected signal or existing statistical status, not for flashing alerts.
+
+No pulsing warning lights, fake live indicators, urgent countdowns or automatic refresh behaviour.
+
+#### 6.7 Section entrances
+
+For decorative and non-critical content, reveal once when it enters the viewport:
+
+- Initial transform: translateY(16px).
+- Final transform: translateY(0).
+- Opacity: from a restrained initial value to 1.
+- Duration: 250ms.
+
+Do not hide essential content while waiting for JavaScript. Content must remain visible if animation support fails.
+
+Do not animate every row, chart point or table cell.
+
+#### 6.8 Performance and reduced motion
+
+- Prefer transform and opacity over layout-changing properties.
+- Avoid unnecessary rerenders on scroll.
+- Avoid expensive blur and continuous full-page animation.
+- Stop work for offscreen components.
+- Clean up observers, listeners and animation frames.
+- Do not create multiple competing global scroll handlers.
+- Disable pointer tilt and parallax on touch devices.
+- Respect prefers-reduced-motion.
+- Under reduced motion, show the complete static layout without entrance delays or movement.
+- Preserve normal map gestures, chart tooltips and keyboard interaction.
+- Avoid animation-induced layout shifts.
+
+### 7. TACTILE DEPTH SYSTEM
+
+Use a consistent four-level depth system.
+
+Level 0 — Flat canvas:
+Ivory page background, data tables, charts and map content.
+
+Level 1 — Resting surface:
+White card, 16px radius, subtle border and 3px 3px 0 ink at 8% opacity.
+
+Level 2 — Hover surface:
+Lift by up to 4px with shadow 0 12px 28px ink at 12% opacity. Apply only to interactive cards and appropriate hover-capable devices.
+
+Level 3 — Floating interface:
+Menus, dialogs and map information panels with shadow 0 24px 48px ink at 16% opacity.
+
+For decorative hero artwork, use CSS perspective and layered offsets to create physical paper thickness.
+
+For map previews, a 20-degree rotateX and 2–3 offset layers may be used only when the preview is decorative or the existing verified SVG can be displayed without impairing interaction.
+
+Never distort the working Atlas map, data charts, tables, geographic boundaries or chart axes.
+
+### 8. HOMEPAGE — EDITORIAL SCROLL EXPERIENCE
+
+Arrange existing homepage content in the following order where compatible with the existing functionality.
+
+Keep every existing section. If a section is not listed, retain it in the most appropriate position and report its placement.
+
+#### Section 1 — Navigation
+
+Create a compact, refined navigation surface.
+
+- Existing AarogyNet brand.
+- Atlas.
+- Evidence.
+- Stories.
+- Signals.
+- Existing utilities and other required navigation.
+
+Use actual existing routes and labels. Do not create new routes or rename existing text without approval.
+
+Use civic blue for active navigation, a subtle border and a restrained sticky treatment if compatible with the current layout.
+
+Mobile navigation must remain compact, keyboard accessible and easy to dismiss.
+
+#### Section 2 — 3D hero
+
+Create a split editorial hero.
+
+Left 45%:
+- Existing headline and description.
+- Existing primary and secondary actions.
+- Strong typography and generous spacing.
+
+Right 55%:
+- Uploaded layered terrain artwork.
+- Verified map preview if already available and compatible.
+- Existing real data chips only.
+- Subtle scroll-linked depth.
+
+Proposed headline for approval only:
+“Public health, mapped and understood.”
+
+Do not replace the existing headline unless I approve this wording.
+
+A “Find your state” search may be presented only if an existing search capability, state dataset and navigation target already support it. Otherwise list it as a proposal.
+
+The hero should feel spacious and immersive without forcing the user to scroll through an empty full-screen section. Let the next section peek into view where practical.
+
+On mobile, place text first and artwork below, with no overlapping text or horizontal overflow.
+
+#### Section 3 — Data snapshot
+
+Present existing real metrics in a compact editorial strip.
+
+Use:
+- Large mono numerals.
+- Existing reporting weeks.
+- Existing units and sources.
+- Thin dividers.
+- White or ivory surfaces.
+
+Do not invent totals, changes, percentages, coverage claims or reporting periods.
+
+#### Section 4 — Three flagship innovations
+
+Create an asymmetric editorial composition.
+
+- Large Atlas feature card, approximately 7 columns.
+- Evidence Engine and Story Engine cards, approximately 5 columns combined in a stacked arrangement.
+
+Use the uploaded artwork, existing descriptions and existing navigation targets.
+
+Make each card feel like a tactile publication cover, not a generic dashboard widget.
+
+Allow subtle scroll reveal and hover lift. Keep card content readable and maintain visible keyboard focus.
+
+#### Section 5 — Early Signal Observatory
+
+Use the existing signal preview, chart, reporting period and baseline band if available.
+
+Present:
+- Real trend data.
+- Existing baseline and signal states.
+- Existing dates and sources.
+- Existing explanatory text.
+
+Proposed clarification for approval:
+“Unusual patterns, not confirmed outbreaks.”
+
+If equivalent wording already exists, preserve it. If not, request approval before adding the new text.
+
+Do not add statistical calculations, thresholds or new monitoring functionality.
+
+#### Section 6 — Latest stories
+
+Use existing story content and ordering.
+
+Create a magazine-style layout with a featured story and smaller supporting story cards where the available content supports it.
+
+Use existing covers or approved artwork. Preserve titles, dates, categories, sources and links.
+
+#### Section 7 — Data transparency
+
+Restyle existing source, methodology and reporting information.
+
+Use a clean editorial reference section with strong typographic hierarchy.
+
+Do not invent provenance, validation claims or update schedules.
+
+#### Section 8 — Footer
+
+Preserve all existing footer links, credits and information.
+
+Use a calm civic-blue and ivory treatment with clear grouping and accessible contrast.
+
+### 9. INTERIOR PAGE REDESIGN
+
+Apply the same design system across all existing routes.
+
+#### Atlas
+
+- Large, accurate interactive map.
+- Compact editorial page header.
+- Existing filters in a collapsible presentation where practical.
+- Correct legend and class labels.
+- Existing information panels and geographic interactions.
+- Floating panels only where they do not obstruct essential map content.
+- Responsive mobile controls.
+- Flat map surface with depth limited to surrounding frames.
+
+Preserve all map layers, boundaries, zoom, selection, tooltips and data bindings.
+
+#### Signals
+
+Create a calm monitoring workspace.
+
+- Existing week selector.
+- Existing signal states.
+- Baseline charts and reporting dates.
+- Existing data limitations and source information.
+- Amber accents for existing statistical signals.
+- Clear distinctions between statistical signals and confirmed public-health events.
+
+Preserve every threshold, calculation and state transition.
+
+#### Evidence
+
+Create a research-oriented editorial workspace.
+
+- Layered evidence cards.
+- Clear source and reference hierarchy.
+- Existing findings visually separated from recommendations.
+- Existing confidence or evidence labels, if present.
+- Readable citations and references.
+- Civic-blue primary styling with restrained teal accents.
+
+Do not generate new recommendations or modify existing evidence.
+
+#### Stories
+
+Create a publication-style reading experience.
+
+- Existing cover art.
+- Comfortable reading width.
+- Clear headline hierarchy.
+- Existing charts and source references.
+- Consistent spacing between sections.
+- Subtle decorative motion only.
+
+#### Datasets and all other routes
+
+Use clean, compact, accessible data presentation.
+
+- Existing filters and sorting.
+- Readable tables.
+- Mono numerical values.
+- Clear reporting periods and sources.
+- Missing values shown as missing, never silently converted to zero.
+- Responsive table containers where necessary.
+
+Preserve all existing functionality and data semantics.
+
+### 10. SHARED COMPONENT SYSTEM
+
+Inspect and reuse existing components before introducing new ones.
+
+Where appropriate, create or refactor presentation-only primitives for:
+
+- Buttons and icon buttons.
+- Navigation and breadcrumbs.
+- Feature cards.
+- Metric cards.
+- Story covers.
+- Chart frames.
+- Map frames.
+- Legends.
+- Filter chips and tabs.
+- Status labels.
+- Evidence references.
+- Signal summaries.
+- Tables.
+- Tooltips.
+- Dialogs and panels.
+- Loading, empty and error states.
+- Decorative illustration wrappers.
+- Scroll-reveal wrappers.
+- Reduced-motion handling.
+
+Use shared design tokens rather than scattered hardcoded colours and spacing.
+
+Do not duplicate business logic in presentation components.
+
+Do not change component contracts without preserving compatibility with all existing consumers.
+
+### 11. RESPONSIVE DESIGN AND ACCESSIBILITY
+
+Test at minimum:
+
+- 375px mobile.
+- 768px tablet.
+- 1440px desktop.
+
+Requirements:
+
+- No page-level horizontal scrolling.
+- Keyboard-accessible navigation and controls.
+- Visible focus indicators.
+- WCAG AA contrast.
+- Minimum 44px touch targets for interactive controls.
+- Accessible labels for icon-only buttons.
+- Semantic headings and landmarks.
+- Reduced-motion support.
+- No hover-only access to essential information.
+- No decorative layer intercepting clicks.
+- No text baked into images.
+- No animated movement of focused controls.
+- No loss of map or chart functionality on mobile.
+
+If a table or map requires local horizontal interaction, contain it within its own region rather than causing the entire page to overflow.
+
+### 12. IMPLEMENTATION PHASES
+
+Implement one phase at a time. Wait for my explicit approval after every phase.
+
+#### Phase 1 — Design tokens and shared components
+
+- Establish colour, typography, spacing, depth and motion tokens.
+- Restyle shared presentation primitives.
+- Establish reduced-motion and accessibility foundations.
+- Avoid changing page behaviour.
+
+#### Phase 2 — Navigation and homepage
+
+- Implement the editorial navigation.
+- Build the split hero.
+- Integrate available uploaded artwork.
+- Implement scroll-linked decorative depth.
+- Arrange existing homepage sections.
+- Preserve all existing content and actions.
+
+#### Phase 3 — Atlas
+
+- Restyle the existing Atlas and map pages.
+- Improve filter and legend presentation.
+- Integrate decorative Atlas artwork.
+- Preserve verified geographic data and all map interactions.
+
+#### Phase 4 — Signals
+
+- Restyle the monitoring workspace.
+- Improve existing chart and baseline presentation.
+- Apply restrained amber accents.
+- Preserve statistical logic and reporting data.
+
+#### Phase 5 — Evidence
+
+- Restyle evidence cards and references.
+- Integrate research artwork.
+- Separate existing findings and recommendations visually.
+- Preserve all evidence content and behaviour.
+
+#### Phase 6 — Stories and datasets
+
+- Implement editorial publication layouts.
+- Integrate available story artwork.
+- Restyle tables, filters and source information.
+- Preserve all datasets, including weeks 9–13 of 2026.
+
+#### Phase 7 — QA and polish
+
+- Verify all routes and navigation.
+- Test maps, charts, filters and data bindings.
+- Verify reporting weeks and source information.
+- Test responsive layouts.
+- Test keyboard and reduced-motion behaviour.
+- Check animation performance and layout stability.
+- Compare the implementation against the original inventory.
+- Report unresolved issues without hiding them.
+
+### 13. AFTER EVERY PHASE
+
+Provide a clear report:
+
+1. What changed visually.
+2. Exact files added or modified.
+3. Deleted files: none.
+4. Existing features and routes affected.
+5. Datasets and reporting weeks affected by presentation.
+6. Test results, including the actual checks performed.
+7. Missing assets or approval requirements.
+8. Remaining issues.
+
+Use these test statuses:
+
+- Working — actually tested successfully.
+- Broken — tested and failed.
+- Not tested — no verification performed.
+
+Do not claim that a feature works unless you actually tested it.
+
+If the environment cannot run a test, state that clearly and provide the exact manual verification steps.
+
+Do not silently fix unrelated business logic, data problems or existing bugs. Report them separately.
+
+STOP and wait for my approval before starting the next phase.
+
+### 14. FINAL QUALITY STANDARD
+
+The finished AarogyNet should feel like a premium, interactive public-health atlas and scientific editorial publication.
+
+The visual experience should have:
+
+- A calm ivory canvas.
+- Confident civic-blue typography and actions.
+- Health-teal atlas and story accents.
+- One restrained amber focal point where appropriate.
+- Large editorial headlines.
+- Tactile paper-cut artwork.
+- Layered spatial depth.
+- Smooth scroll-linked movement.
+- Clear data provenance.
+- Accurate, fully functional maps and charts.
+- Accessible, responsive interfaces.
+
+Borrow design principles from premium editorial websites, Apple-style spatial clarity and friendly tactile interfaces, but do not copy branding, assets, layouts verbatim or text.
+
+The 3D experience must enhance understanding and visual identity, not compete with public-health information.
+
+Prioritize accuracy, usability and performance over spectacle.
+
+### START NOW: STEP 0 ONLY
+
+Inspect the existing AarogyNet codebase.
+
+Return:
+
+1. Complete project inventory.
+2. Existing route and feature map.
+3. Dataset inventory, including weeks 9–13 of 2026.
+4. Existing map, chart and API inventory.
+5. Uploaded image asset inventory.
+6. Proposed visual treatment for each page and component.
+7. Scroll-driven 3D interaction plan.
+8. Missing assets, copy or functionality requiring approval.
+9. Phased implementation plan.
+10. Backup and testing recommendations.
+
+Do not modify code yet.
+
+Wait for my approval to begin Phase 1.

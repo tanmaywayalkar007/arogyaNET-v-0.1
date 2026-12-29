@@ -1,0 +1,437 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --an-canvas: #F7F6F2;
+  --an-surface: #FFFFFF;
+  --an-sidebar: #EFECE6;
+  --an-stone: #E9E6DF;
+  --an-divider: #D6D9DB;
+  --an-border-ink: rgba(20, 40, 58, 0.15);
+  --an-control-border: #586979;
+  --an-ink: #14283A;
+  --an-ink-muted: #415263;
+  --an-ink-subtle: #586979;
+  --an-brand: #1E4D6B;
+  --an-brand-hover: #14354A;
+  --an-brand-tint: #E6EFF4;
+  --an-accent: #247C73;
+
+  /* Invariant semantic brand & status accents */
+  --an-teal: #247C73;
+  --an-teal-ink: #1C635C;
+  --an-teal-tint: #E6F1ED;
+  --an-research: #7161A8;
+  --an-research-ink: #53438A;
+  --an-research-tint: #F0EDF7;
+  --an-research-border: #CEC6E4;
+  --an-amber: #E6A23C;
+  --an-amber-ink: #7A4800;
+  --an-amber-tint: #FBF3E4;
+  --an-terracotta: #C65D3A;
+  --an-terracotta-ink: #8F3719;
+  --an-terracotta-tint: #FCECE6;
+  --an-crimson: #A52A35;
+  --an-crimson-ink: #881C24;
+  --an-crimson-tint: #F9E7E9;
+
+  --an-report-cover-bg: #14283A;
+  --an-report-cover-ink: #FFFFFF;
+  --an-report-cover-muted: #C7D8E4;
+
+  /* Geometry, tactile 4-level depth & motion tokens */
+  --an-max-width: 1200px;
+  --an-radius-card: 16px;
+  --an-radius-btn: 12px;
+  --an-radius-control: 10px;
+  --an-shadow-1: 3px 3px 0 rgba(20, 40, 58, 0.08);
+  --an-shadow-2: 0 12px 28px rgba(20, 40, 58, 0.12);
+  --an-shadow-3: 0 24px 48px rgba(20, 40, 58, 0.16);
+  --an-perspective: 1200px;
+  --an-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --an-dur-entrance: 250ms;
+  --an-dur-tab: 200ms;
+  --an-dur-press: 150ms;
+}
+
+@theme {
+  --color-canvas: var(--an-canvas);
+  --color-surface: var(--an-surface);
+  --color-sidebar: var(--an-sidebar);
+  --color-stone-ui: var(--an-stone);
+  --color-divider: var(--an-divider);
+  --color-control-border: var(--an-control-border);
+  --color-ink: var(--an-ink);
+  --color-ink-muted: var(--an-ink-muted);
+  --color-ink-subtle: var(--an-ink-subtle);
+  --color-brand: var(--an-brand);
+  --color-brand-hover: var(--an-brand-hover);
+  --color-brand-tint: var(--an-brand-tint);
+  --color-accent: var(--an-accent);
+
+  --color-status-baseline: #1C635C;
+  --color-status-watchlist: #7A4800;
+  --color-status-elevated: #8F3719;
+  --color-status-critical: #881C24;
+  --color-status-research: #53438A;
+  --color-status-info: #1E4D6B;
+
+  --font-editorial: "Space Grotesk", "Manrope", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Manrope", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-sans: "Source Sans 3", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-serif: "Space Grotesk", "Manrope", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-simple: "Nunito Sans", "Source Sans 3", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+@layer base {
+  html, body {
+    font-family: var(--font-sans);
+    background-color: var(--an-canvas);
+    color: var(--an-ink);
+    font-feature-settings: "kern" 1, "liga" 1;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-editorial);
+    text-wrap: balance;
+    color: var(--an-ink);
+  }
+
+  /* High-contrast accessible focus ring across ivory, white & civic-blue surfaces */
+  *:focus-visible {
+    outline: 2px solid var(--an-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(230, 162, 60, 0.55);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-simple-prose {
+  font-family: var(--font-simple);
+}
+
+/* Typographic editorial scale */
+.an-type-hero {
+  font-family: var(--font-editorial);
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.03;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.an-type-page {
+  font-family: var(--font-editorial);
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.an-type-section {
+  font-family: var(--font-editorial);
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.an-type-card {
+  font-family: var(--font-editorial);
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+.an-type-body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.an-type-label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Editorial max-width grid helpers */
+.an-container {
+  margin-inline: auto;
+  max-width: var(--an-max-width);
+  padding-inline: 16px;
+}
+
+@media (min-width: 1024px) {
+  .an-container {
+    padding-inline: 24px;
+  }
+}
+
+/* Four-level Tactile Depth System */
+.an-depth-0 {
+  background-color: var(--an-canvas);
+  box-shadow: none;
+}
+
+.an-depth-1,
+.an-panel {
+  background-color: var(--an-surface);
+  border: 1px solid var(--an-border-ink);
+  border-radius: var(--an-radius-card);
+  box-shadow: var(--an-shadow-1);
+}
+
+.an-depth-2 {
+  background-color: var(--an-surface);
+  border: 1px solid var(--an-border-ink);
+  border-radius: var(--an-radius-card);
+  box-shadow: var(--an-shadow-1);
+  transition: transform var(--an-dur-entrance) var(--an-ease), box-shadow var(--an-dur-entrance) var(--an-ease), border-color var(--an-dur-tab) var(--an-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .an-depth-2:hover {
+    transform: translate3d(0, -4px, 0);
+    box-shadow: var(--an-shadow-2);
+    border-color: rgba(20, 40, 58, 0.28);
+  }
+}
+
+.an-depth-3 {
+  background-color: var(--an-surface);
+  border: 1px solid var(--an-border-ink);
+  border-radius: var(--an-radius-card);
+  box-shadow: var(--an-shadow-3);
+}
+
+.an-panel-soft {
+  background-color: var(--an-sidebar);
+  border: 1px solid var(--an-border-ink);
+  border-radius: var(--an-radius-card);
+}
+
+.an-panel-research {
+  background-color: var(--an-research-tint);
+  border: 1px solid var(--an-research-border);
+  border-radius: var(--an-radius-card);
+  box-shadow: var(--an-shadow-1);
+}
+
+.an-rule-top {
+  border-top: 1px solid var(--an-ink);
+}
+
+.an-kpi-value {
+  font-family: var(--font-editorial);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+}
+
+/* Tactile interactive buttons (12px radius, compositor-only feedback <= 150ms) */
+.an-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: var(--an-radius-btn);
+  border: 1px solid var(--an-brand);
+  background-color: var(--an-brand);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.55rem 1.05rem;
+  min-height: 36px;
+  white-space: nowrap;
+  transition: background-color var(--an-dur-press) var(--an-ease), border-color var(--an-dur-press) var(--an-ease), transform var(--an-dur-press) var(--an-ease);
+}
+
+.an-btn-primary:hover:not(:disabled) {
+  background-color: var(--an-brand-hover);
+  border-color: var(--an-brand-hover);
+}
+
+.an-btn-primary:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0);
+}
+
+.an-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: var(--an-radius-btn);
+  border: 1px solid var(--an-border-ink);
+  background-color: var(--an-surface);
+  color: var(--an-ink);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.55rem 1.05rem;
+  min-height: 36px;
+  white-space: nowrap;
+  transition: background-color var(--an-dur-press) var(--an-ease), border-color var(--an-dur-press) var(--an-ease), color var(--an-dur-press) var(--an-ease), transform var(--an-dur-press) var(--an-ease);
+}
+
+.an-btn-secondary:hover:not(:disabled) {
+  background-color: var(--an-sidebar);
+  border-color: var(--an-ink);
+}
+
+.an-btn-secondary:active:not(:disabled) {
+  transform: translate3d(0, 1px, 0);
+}
+
+/* Progressive scroll-reveal classes (visible by default when reduced-motion is set) */
+.an-reveal {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity var(--an-dur-entrance) var(--an-ease), transform var(--an-dur-entrance) var(--an-ease);
+}
+
+.an-reveal-pending {
+  opacity: 0.08;
+  transform: translate3d(0, 16px, 0);
+}
+
+/* Native CSS scroll-driven decorative drift where supported */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+    .an-scroll-float {
+      animation: an-subtle-float linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+@keyframes an-subtle-float {
+  from {
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+/* Hatched stone pattern for regions with no reported data */
+.hatch-pattern-bg {
+  background-color: var(--an-stone);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--an-stone),
+    var(--an-stone) 5px,
+    var(--an-divider) 5px,
+    var(--an-divider) 6px
+  );
+}
+
+/* Flat Leaflet overrides matched to Living Health Atlas palette */
+.leaflet-container {
+  font-family: var(--font-sans) !important;
+  background: #E8ECEF !important;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: var(--an-shadow-3) !important;
+  border: 1px solid var(--an-border-ink);
+  padding: 0 !important;
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px !important;
+  color: var(--an-ink);
+}
+
+.leaflet-tooltip {
+  background: #FFFFFF !important;
+  border: 1px solid var(--an-control-border) !important;
+  border-radius: 8px !important;
+  color: var(--an-ink) !important;
+  box-shadow: var(--an-shadow-2) !important;
+  font-size: 12px !important;
+  padding: 6px 8px !important;
+}
+
+.leaflet-control-zoom a {
+  color: var(--an-ink) !important;
+  border-color: var(--an-divider) !important;
+  background: #FFFFFF !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background: var(--an-sidebar) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: var(--an-ink-muted) !important;
+  font-size: 10px !important;
+}
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-left {
+    content: "AarogyNet — Living Health Atlas · Draft awaiting review";
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-size: 9px;
+    color: #415263;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    font-size: 9px;
+    color: #415263;
+  }
+}
+
+@page landscapeSheet {
+  size: A4 landscape;
+  margin: 12mm;
+}
+
+.print-landscape {
+  page: landscapeSheet;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #14283A !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+}

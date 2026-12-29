@@ -1,0 +1,51 @@
+{
+  "sourceFileName": "2026weekly data for arogyaNet .pdf",
+  "sourceAssetPath": "/assets/aistudio/2026weekly_data_for_arogyaNet__8ee5f193.pdf",
+  "pagesInspected": 176,
+  "tablePagesParsed": 160,
+  "weeksCovered": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "recordsExtracted": 302,
+  "expectedRecordsFromCharts": 302,
+  "missingSequenceNumbers": [],
+  "lateReportedRecords": 26,
+  "totalCases": 10089,
+  "totalDeaths": 10,
+  "uniqueStates": 27,
+  "uniqueDistricts": 174,
+  "uniqueDiseases": 29,
+  "dateCoverage": {
+    "reportingPeriod": "29 Dec 2025 to 22 Feb 2026 (IDSP Weeks 1–8, 2026)",
+    "earliestOnsetDate": "2025-11-15",
+    "latestOnsetDate": "2026-02-21",
+    "earliestReportingDate": "2025-12-29",
+    "latestReportingDate": "2026-02-22"
+  },
+  "missingFields": {
+    "casesMissing": 0,
+    "deathsMissing": 0,
+    "startDateMissing": 0,
+    "reportingDateMissing": 26,
+    "ageGroupUnextracted": 51,
+    "commentsMissing": 0
+  },
+  "anomalyCount": 0,
+  "anomaliesSample": [],
+  "limitations": [
+    "Reporting Date column is structurally absent in the PDF \"Disease Outbreaks of Previous Weeks Reported Late\" tables; those records preserve reportingDate as null rather than fabricating dates.",
+    "Historical 2022–2025 comparison bar charts on page 2 of each weekly report do not include numeric data tables in the PDF and are not fabricated into numerical series.",
+    "District population denominators, ICU beds, isolation rooms, diagnostic kit stock, and hospital admission capacities are NOT present in the IDSP weekly report. Dependent metrics are either marked unavailable or explicitly separated as illustrative scenarios.",
+    "Weekly cover sheets report aggregate counts of submitting States/UTs and NIL reports without naming non-reporting states.",
+    "The referenced master design file \"Pasted text.txt\" was not attached in this workspace; styling follows the Civic Maritime & Stone specification provided in the execution prompt.",
+    "Source PDF line-wrap artifacts (e.g., \"Chhattisga rh\", \"Maharasht ra\", \"Acute Gastroenterit is\") and the overlapping top-margin text on page 34 (TN/TEN/2026/2/53) were normalized while retaining original raw strings for audit traceability."
+  ],
+  "generatedAtIso": "2026-12-20T19:16:56.190Z"
+}
